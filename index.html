@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forever Living Products | Catalogue</title>
+  <meta name="description" content="Browse Forever Living products, prices and product information.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-name">FOREVER LIVING</span>
+        <span class="brand-tag">Product Catalogue</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#products" data-nav="products">Products</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <form class="search" role="search">
+        <label class="sr-only" for="search">Search products</label>
+        <input id="search" type="search" placeholder="Search products..." autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="catalogue-view">
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <div>
+            <h1>Forever Living Products</h1>
+            <p class="hero-sub">Better Health. A Brighter Future.</p>
+            <span class="gold-rule" aria-hidden="true"></span>
+          </div>
+          <div id="hero-images" class="hero-images" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="products" class="container section">
+        <div class="section-head">
+          <h2>Products</h2>
+          <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+        </div>
+        <p id="result-count" class="sr-only" aria-live="polite"></p>
+        <p id="status" class="empty" hidden></p>
+        <div id="grid" class="grid"></div>
+        <p id="empty" class="empty" hidden>No products match your search. <button type="button" id="reset">Show all products</button></p>
+        <noscript><p class="empty">Please enable JavaScript to view the catalogue.</p></noscript>
+      </section>
+
+      <section id="about" class="band">
+        <div class="container narrow">
+          <h2>About</h2>
+          <p>This catalogue is run by an independent Forever Business Owner. Browse the range and check prices here, then get in touch with any questions.</p>
+          <p class="small">This is not the official Forever Living Products website.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="container section narrow">
+        <h2>Contact</h2>
+        <!-- Replace these placeholders with real contact details -->
+        <dl class="contact-list">
+          <div><dt>Name</dt><dd>Nomsa Mpisane</dd></div>
+          <div><dt>Phone / WhatsApp</dt><dd>0785158336</dd></div>
+          <div><dt>Email</dt><dd>[Email address]</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <article id="detail-view" class="container detail" hidden></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Independent Forever Business Owner. Catalogue for viewing only.</p>
+      <p class="small">Product information is not medical advice. These products are not intended to diagnose, treat, cure or prevent any disease. Speak to a health professional if you are pregnant, breastfeeding, on medication or have a medical condition, and check labels for allergens.</p>
+    </div>
+  </footer>
+
+  <dialog id="zoom" class="zoom" aria-label="Enlarged product image">
+    <form method="dialog"><button class="zoom-close" aria-label="Close">&times</button></form>
+    <img id="zoom-img" alt="">
+  </dialog>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
